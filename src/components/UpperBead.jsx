@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
 
 const BEAD_H = 32;
-// How far the upper bead travels downward to touch the beam
-const ACTIVE_Y = 44;
+const UPPER_H = 90; // must match Rod.jsx
 const INACTIVE_Y = 4;
+// Bottom of bead aligns with bottom of upper section (touches the beam)
+const ACTIVE_Y = UPPER_H - BEAD_H;
 
 export default function UpperBead({ active, color, onClick }) {
   const { base: baseColor, light: lightColor, dark: darkColor, glow: glowColor } = color;

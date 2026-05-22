@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion';
 
 const BEAD_H = 32;
-const SLOT = 38;   // vertical slot per bead
 const LOWER_H = 168; // must match Rod.jsx
 
 // beadIndex 0 = closest to center beam, 3 = farthest (bottom)
@@ -9,10 +8,9 @@ const LOWER_H = 168; // must match Rod.jsx
 export default function LowerBead({ active, beadIndex, color, onClick }) {
   const { base: baseColor, light: lightColor, dark: darkColor, glow: glowColor } = color;
 
-  // Active: stack from beam downward (beadIndex 0 = top slot, 3 = lowest slot)
-  const activeY = beadIndex * SLOT;
-  // Inactive: stack at the bottom of the lower section (beadIndex 3 = bottom, 0 just above)
-  const inactiveY = LOWER_H - BEAD_H - (3 - beadIndex) * SLOT;
+  // Stack beads edge-to-edge (no gap between touching beads)
+  const activeY = beadIndex * BEAD_H;
+  const inactiveY = LOWER_H - BEAD_H * (4 - beadIndex);
 
   return (
     // Wrapper handles horizontal centering — no transform conflict with Framer
